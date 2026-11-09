@@ -182,6 +182,11 @@
         "folder": "Deployment/Website",
         "files": ["docker-compose.yml"],
         "project": "pce-boardview",
+        // Required, not optional: pce-boardview:latest exists only once something builds it from this
+        // repository, so --no-build ends at "pull access denied … repository does not exist" followed
+        // by "No such image". demo-deploy already declared the flag, which is why only the live viewer
+        // could fail to come up on a machine that had never built it.
+        "build": true,
         "waitForHealthy": "pce-boardview",
         "waitTimeoutSeconds": 300
       },
