@@ -1,4 +1,4 @@
-Not verified live 2026-10-16: written for plan 06 from `PC Engine GT/PCE PCB Viewer/server.js` and its package.json; not yet followed by --live. A resources repo; the one UI is the PC Engine GT PCB viewer.
+Verified live 2026-12-06: followed install (`npm ci`), start (`node server.js` on `127.0.0.1:8080`), `/health` (`{"status":"ok","testMode":false,"demoCopy":null}`), `guard shot page`, `guard shot audit`, and teardown (`lsof`/`kill`). A resources repo; the one UI is the PC Engine GT PCB viewer. Note: `guard shot audit` currently reports two pre-existing viewer findings (`index.html` inline style refused by CSP `style-src 'self'`, causing `canvas` horizontal overflow by 8px from default body margin).
 
 ## Start
 - Install: `cd "PC Engine GT/PCE PCB Viewer" && (test -d node_modules || npm ci)`

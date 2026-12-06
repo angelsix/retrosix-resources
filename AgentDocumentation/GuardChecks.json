@@ -1,11 +1,20 @@
 {
   "version": 1,
+  "locks": {
+    "enabled": false,
+    "reason": "Public open-source hardware resources and educational GBDK tutorial repository; broad opt-in code locks do not fit static board scans, KiCad/Altium hardware files, or tutorial C examples. Security fences and push gates remain active."
+  },
+  "commentBan": {
+    "enabled": false,
+    "reason": "Educational GBDK Game Boy C examples, embedded firmware, and hardware scripts intentionally carry explanatory comments for learners and hardware builders."
+  },
   "build": {
     "commands": []
   },
+  "_comment_test": "2026-12-06: replaced `cd \"PC Engine GT/PCE PCB Viewer\" && npm test` with `(test -d node_modules || npm ci) && npm test` so a clean checkout installs dependencies before running the suite; nothing stops being checked.",
   "test": {
     "commands": [
-      "cd \"PC Engine GT/PCE PCB Viewer\" && npm test"
+      "cd \"PC Engine GT/PCE PCB Viewer\" && (test -d node_modules || npm ci) && npm test"
     ]
   },
   "verify": {

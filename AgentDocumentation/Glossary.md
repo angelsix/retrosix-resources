@@ -31,8 +31,12 @@ Avoid: photo, reference photo, picture.
 ## KiCad
 
 **KiCad**
-An open-source electronic design automation (EDA) suite for creating schematics and PCB layouts. This repo uses KiCad for all hardware designs.
+An open-source electronic design automation (EDA) suite for creating schematics and PCB layouts. This repo uses KiCad for newer hardware designs (`GB RePCB`, `GBA Cartridge RePCB`) alongside legacy Altium Designer projects (`GBA CleanLight`, `SNES PicoCIC`).
 Avoid: EDA tool, schematic tool, circuit design.
+
+**Altium Designer**
+A commercial electronic design automation (EDA) suite used for legacy hardware projects in this repo (`GBA CleanLight`, `SNES PicoCIC`), producing `.PrjPcb`, `.SchDoc`, `.PcbDoc`, and `.OutJob` files.
+Avoid: Altium EDA, legacy PCB tool.
 
 **Symbol**
 The schematic representation of a component (resistor, capacitor, IC, etc.) with its pins and electrical properties. KiCad symbols are stored in library files (`.kicad_sym`).
@@ -90,5 +94,27 @@ The original hardware designation for the Game Boy Advance cartridge connector. 
 Avoid: GBA board, GBA connector.
 
 **OuterJob**
-A KiCad manufacturing job file (`.OutJob`) that bundles multiple Gerber and drill files into a single manufacturing package.
+An Altium Designer manufacturing output job file (`.OutJob`) that bundles multiple Gerber and drill files into a single manufacturing package (used in `GBA CleanLight` and `SNES PicoCIC`).
 Avoid: manufacturing job, gerber bundle, production file.
+
+**GBA CleanLight**
+RetroSix's Game Boy Advance lighting modification PCB design, stored as an Altium Designer project with manufacturing release files under `Game Boy Advance/GBA CleanLight/`.
+Avoid: GBA backlight board, CleanLight mod.
+
+## Game development and tooling
+
+**GBDK**
+Game Boy Development Kit. The C compiler toolchain and library suite used by the Game Boy tutorial examples and bundled assets under `Game Development/GB/`.
+Avoid: GB SDK, Game Boy compiler.
+
+**PCE PCB Viewer**
+The Node.js/Express interactive PCB layer viewer under `PC Engine GT/PCE PCB Viewer/`, serving front, back, and copper board scans on loopback port 8080 by default.
+Avoid: PCB app, board viewer web app.
+
+**Demo copy**
+A stamped, isolated deployment of the PCE PCB Viewer (`demo-live` profile, `demo-copy.stamp`, `demolive-pce-boardview` container) that `sitehost demo` uses to verify a release without touching production.
+Avoid: staging copy, test server.
+
+**Test mode**
+The `PCE_VIEWER_TEST_MODE` runtime switch in `PC Engine GT/PCE PCB Viewer/server.js`. Must agree with `demo-copy.stamp` (both on for a demo copy, both off for production) or the server refuses to start.
+Avoid: dev mode, debug mode.

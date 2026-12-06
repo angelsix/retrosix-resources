@@ -18,4 +18,10 @@ Category: Decision | Context | System change
 
 Category: System change
 
-This project had no agent docs at the root. Created the standard `AgentDocumentation/` folder (`Project.md` + `Memory.md` + `Sessions/`) as part of a repo-wide cleanup. `Project.md` is a stub to be fleshed out.
+This project had no agent docs at the root. Created the standard `AgentDocumentation/` folder (`Project.md` + `Memory.md` + `Sessions/`) as part of a repo-wide cleanup.
+
+### 2026-12-06: Project wellness pass completed
+
+Category: Decision
+
+Adopted `AgentDocumentation/Decisions/` (house-rules `locks` and `commentBan` explicitly set to `false` for this hardware-resources/tutorial repo; 511 legacy naming findings kept baselined), refreshed `Project.md` and `Glossary.md`, hardened `GuardChecks.json` test setup, and verified `DemoRun.md` live.
