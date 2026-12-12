@@ -52,7 +52,7 @@
     "commands": [
       "guard security tracked-secrets .",
       "guard security web-exposure .",
-      "guard deps audit ."
+      "guard deps audit . --strict"
     ]
   }
 }
